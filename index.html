@@ -538,64 +538,31 @@
       <p class="text-fog">Interested in acquiring TrueToPay.com? Serious inquiries are welcome.</p>
     </div>
 
-    <div class="grid lg:grid-cols-5 gap-8">
-      <div class="lg:col-span-2 space-y-5">
-        <a href="mailto:Ahmedtamam1@gmail.com" class="reveal card-hover glass rounded-2xl p-7 flex items-start gap-4 group">
-          <div class="w-11 h-11 rounded-lg bg-gold/10 border border-gold/25 flex items-center justify-center shrink-0">
-            <i data-lucide="mail" class="w-5 h-5 text-gold"></i>
-          </div>
-          <div>
-            <div class="eyebrow text-slate mb-1">Email</div>
-            <div class="text-mist group-hover:text-gold-bright transition-colors break-all">Ahmedtamam1@gmail.com</div>
-          </div>
-        </a>
-
-        <a href="https://wa.me/966547601337" target="_blank" rel="noopener noreferrer" class="reveal card-hover glass rounded-2xl p-7 flex items-start gap-4 group">
-          <div class="w-11 h-11 rounded-lg bg-emerald/10 border border-emerald/25 flex items-center justify-center shrink-0">
-            <i data-lucide="message-circle" class="w-5 h-5 text-emerald"></i>
-          </div>
-          <div>
-            <div class="eyebrow text-slate mb-1">WhatsApp</div>
-            <div class="text-mist group-hover:text-emerald transition-colors">+966 54 760 1337</div>
-          </div>
-        </a>
-
-        <div class="reveal glass rounded-2xl p-7">
-          <div class="eyebrow text-slate mb-2">Response Time</div>
-          <p class="text-sm text-fog leading-relaxed">All serious acquisition inquiries typically receive a response within one business day.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl">
+      <a href="mailto:Ahmedtamam1@gmail.com" class="reveal card-hover glass rounded-2xl p-8 flex items-start gap-4 group">
+        <div class="w-11 h-11 rounded-lg bg-gold/10 border border-gold/25 flex items-center justify-center shrink-0">
+          <i data-lucide="mail" class="w-5 h-5 text-gold"></i>
         </div>
+        <div>
+          <div class="eyebrow text-slate mb-1">Email</div>
+          <div class="text-mist group-hover:text-gold-bright transition-colors break-all">Ahmedtamam1@gmail.com</div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/966547601337" target="_blank" rel="noopener noreferrer" class="reveal card-hover glass rounded-2xl p-8 flex items-start gap-4 group">
+        <div class="w-11 h-11 rounded-lg bg-emerald/10 border border-emerald/25 flex items-center justify-center shrink-0">
+          <i data-lucide="message-circle" class="w-5 h-5 text-emerald"></i>
+        </div>
+        <div>
+          <div class="eyebrow text-slate mb-1">WhatsApp</div>
+          <div class="text-mist group-hover:text-emerald transition-colors">+966 54 760 1337</div>
+        </div>
+      </a>
+
+      <div class="reveal glass rounded-2xl p-8">
+        <div class="eyebrow text-slate mb-2">Response Time</div>
+        <p class="text-sm text-fog leading-relaxed">All serious acquisition inquiries typically receive a response within one business day.</p>
       </div>
-
-      <form id="inquiry-form" class="lg:col-span-3 reveal glass rounded-2xl p-8 space-y-5" novalidate>
-        <div class="grid sm:grid-cols-2 gap-5">
-          <div>
-            <label for="name" class="block text-xs text-fog mb-2">Name</label>
-            <input id="name" name="name" type="text" required class="w-full bg-white/[0.03] border border-white/12 rounded-lg px-4 py-3 text-sm text-mist placeholder:text-slate transition-shadow" placeholder="Your full name">
-          </div>
-          <div>
-            <label for="company" class="block text-xs text-fog mb-2">Company</label>
-            <input id="company" name="company" type="text" class="w-full bg-white/[0.03] border border-white/12 rounded-lg px-4 py-3 text-sm text-mist placeholder:text-slate transition-shadow" placeholder="Company name">
-          </div>
-        </div>
-
-        <div>
-          <label for="email" class="block text-xs text-fog mb-2">Email</label>
-          <input id="email" name="email" type="email" required class="w-full bg-white/[0.03] border border-white/12 rounded-lg px-4 py-3 text-sm text-mist placeholder:text-slate transition-shadow" placeholder="you@company.com">
-        </div>
-
-        <div>
-          <label for="budget" class="block text-xs text-fog mb-2">Offer / Budget <span class="text-slate">(optional)</span></label>
-          <input id="budget" name="budget" type="text" class="w-full bg-white/[0.03] border border-white/12 rounded-lg px-4 py-3 text-sm text-mist placeholder:text-slate transition-shadow" placeholder="e.g. $25,000">
-        </div>
-
-        <div>
-          <label for="message" class="block text-xs text-fog mb-2">Message</label>
-          <textarea id="message" name="message" rows="4" required class="w-full bg-white/[0.03] border border-white/12 rounded-lg px-4 py-3 text-sm text-mist placeholder:text-slate resize-none transition-shadow" placeholder="Tell us about your intended use for TrueToPay.com"></textarea>
-        </div>
-
-        <button type="submit" class="btn-primary w-full sm:w-auto text-sm font-semibold px-8 py-3.5 rounded-full transition-all">Send Inquiry</button>
-        <p id="form-status" class="text-sm text-emerald hidden" role="status">Your inquiry has been prepared. Thank you — we'll be in touch shortly.</p>
-      </form>
     </div>
   </div>
 </section>
@@ -656,20 +623,6 @@
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
   revealEls.forEach(el => io.observe(el));
-
-  // Contact form (static page — no backend; simulate submission)
-  const form = document.getElementById('inquiry-form');
-  const status = document.getElementById('form-status');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-    status.classList.remove('hidden');
-    form.querySelectorAll('input, textarea').forEach(el => el.value = '');
-    setTimeout(() => status.classList.add('hidden'), 6000);
-  });
 
   // Ambient network canvas (abstract nodes + connecting lines, no motion if reduced-motion preferred)
   (function initNetwork() {
